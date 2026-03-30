@@ -56,7 +56,7 @@ public class Animation extends JInternalFrame {
     BallThread ball1Thread;
     BallThread ball2Thread;
 
-    // UI Colors
+
     private final Color ORANGE_COLOR = new Color(255, 140, 0);
     private final Color BLUE_COLOR = new Color(70, 130, 200);
     private final Color BACKGROUND_COLOR = new Color(245, 245, 250);
@@ -74,16 +74,16 @@ public class Animation extends JInternalFrame {
         setLayout(new BorderLayout());
         getContentPane().setBackground(BACKGROUND_COLOR);
 
-        // Create main panel
+
         JPanel mainPanel = new JPanel(new BorderLayout(10, 10));
         mainPanel.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
         mainPanel.setBackground(BACKGROUND_COLOR);
 
-        // ===== TOP CONTROL PANEL =====
+
         JPanel controlPanel = createControlPanel();
         mainPanel.add(controlPanel, BorderLayout.NORTH);
 
-        // ===== CENTER ANIMATION PANEL =====
+
         pa = new PanelAnimation();
         pa.setBorder(BorderFactory.createCompoundBorder(
                 BorderFactory.createLineBorder(new Color(200, 200, 200), 2),
@@ -91,13 +91,12 @@ public class Animation extends JInternalFrame {
         ));
         mainPanel.add(pa, BorderLayout.CENTER);
 
-        // ===== BOTTOM STATUS PANEL =====
+
         JPanel statusPanel = createStatusPanel();
         mainPanel.add(statusPanel, BorderLayout.SOUTH);
 
         getContentPane().add(mainPanel);
 
-        // Setup action listeners
         setupActionListeners();
 
         setVisible(true);
@@ -121,7 +120,6 @@ public class Animation extends JInternalFrame {
         GridBagConstraints gbc = new GridBagConstraints();
         gbc.insets = new Insets(5, 10, 5, 10);
 
-        // Ball 1 (Orange) Controls
         gbc.gridx = 0;
         gbc.gridy = 0;
         gbc.anchor = GridBagConstraints.WEST;
@@ -144,7 +142,6 @@ public class Animation extends JInternalFrame {
         speedLabel1.setFont(new Font("Arial", Font.PLAIN, 11));
         controlPanel.add(speedLabel1, gbc);
 
-        // Ball 2 (Blue) Controls
         gbc.gridx = 3;
         gbc.gridy = 0;
         JLabel ball2Label = new JLabel("🔵 Blue Ball:");
@@ -166,7 +163,6 @@ public class Animation extends JInternalFrame {
         speedLabel2.setFont(new Font("Arial", Font.PLAIN, 11));
         controlPanel.add(speedLabel2, gbc);
 
-        // Buttons Panel
         gbc.gridx = 6;
         gbc.gridy = 0;
         JPanel buttonPanel = new JPanel(new FlowLayout(FlowLayout.CENTER, 10, 0));
@@ -182,7 +178,6 @@ public class Animation extends JInternalFrame {
 
         controlPanel.add(buttonPanel, gbc);
 
-        // Add listeners for sliders
         speedSlider1.addChangeListener(e -> {
             speed1 = speedSlider1.getValue();
             speedLabel1.setText("Speed: " + speed1);

@@ -89,7 +89,7 @@ public class Home extends JFrame {
         itemFlow.addActionListener(listener);
         itemGrid.addActionListener(listener);
         itemBorder.addActionListener(listener);
-        itemAnima.addActionListener(listener);  // ← THIS WAS MISSING!
+        itemAnima.addActionListener(listener);
         itemCV.addActionListener(listener);
         itemProfile.addActionListener(listener);
     }
@@ -145,7 +145,7 @@ public class Home extends JFrame {
             if      (e.getSource() == itemFlow)    frame = new FrameFlow();
             else if (e.getSource() == itemGrid)    frame = new FrameGrid();
             else if (e.getSource() == itemBorder)  frame = new FrameBorder();
-            else if (e.getSource() == itemAnima)   frame = new Animation();  // ← THIS IS NOW CALLED
+            else if (e.getSource() == itemAnima)   frame = new Animation();
             else if (e.getSource() == itemCV)      frame = new CV();
             else if (e.getSource() == itemProfile) frame = new ProfileManager();
             if (frame != null) openInternalFrame(frame);
